@@ -11,10 +11,10 @@ export PATH="$HOME/.local/bin:$PATH"
 die() { printf '%s\n' "$*" >&2; exit 1; }
 usage() {
   cat <<'HELP'
-bash setup-gufo.sh                         Install and choose a quant
-bash setup-gufo.sh setup UD-Q4_K_XL         Install and download directly
-bash setup-gufo.sh preview UD-Q4_K_XL       Show hf download plan (requires hf)
-bash setup-gufo.sh run UD-Q4_K_XL           Start the local server via Compose
+bash setup-gufo-strix-qwen4.sh                         Install and choose a quant
+bash setup-gufo-strix-qwen4.sh setup UD-Q4_K_XL         Install and download directly
+bash setup-gufo-strix-qwen4.sh preview UD-Q4_K_XL       Show hf download plan (requires hf)
+bash setup-gufo-strix-qwen4.sh run UD-Q4_K_XL           Start the local server via Compose
 Set GUFO_MODEL_DIR to change the destination (default ~/models/four).
 Menu formats: UD-Q4_K_XL and UD-Q8_K_XL. Explicit experimental: UD-Q4_K_M.
 HELP
@@ -64,7 +64,7 @@ if [[ $mode == setup ]]; then
     echo "  1) UD-Q4_K_XL   37.14 GB"
     echo "  2) UD-Q8_K_XL   63.19 GB"
     while true; do
-      read -rp "Choose [1]: " choice || die "For unattended setup pass the quant name."
+      read -rp "Choose [1]: " choice </dev/tty || die "For unattended setup pass the quant name after bash -s -- setup."
       case "${choice:-1}" in
         1) quant=UD-Q4_K_XL; break ;;
         2) quant=UD-Q8_K_XL; break ;;

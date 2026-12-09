@@ -7,8 +7,10 @@ Scripts for setting up home machines.
 Run this as your regular user on x86-64 Linux. It sets up Gufo with Podman Compose and prompts for a Qwen4 quant. The default Q4 download takes about 37 GB including the image projector.
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/romanenkor/home/main/setup-gufo-strix-qwen4.sh && bash setup-gufo-strix-qwen4.sh
+curl -fsSL https://raw.githubusercontent.com/romanenkor/home/main/setup-gufo-strix-qwen4.sh | bash
 ```
+
+To skip the picker, replace `| bash` with `| bash -s -- setup UD-Q4_K_XL`.
 
 With the default model directory, start the server with:
 
